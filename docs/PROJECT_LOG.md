@@ -6,6 +6,23 @@ Format: date · who · what was done · decisions · outputs · next step.
 
 ---
 
+## 2026-11-29 · Minji (with Claude) · 06g routing gate: ties the totals fix, doesn't beat it
+**What:** Built and ran `notebooks/06g_routing_gate.ipynb`, the team's Nov 19 idea of sending each product group to the model that suits it. For each of the 9 groups (category × sales speed), the gate picks one expert using val_1 + val_2 only. **Rule:** among candidates whose total forecast ÷ actual units is 0.9–1.1, take the lowest MAE (if none qualifies, the one closest to 1.0). Without the volume rule the gate would send slow sellers to models that forecast zero. Three versions differ in which speeds must pass the rule: `gate_slow` (slow only, the Nov 19 plan), `gate_medslow` (medium + slow), `gate_vol` (all groups).
+**Candidates (10):** `timesfm3_zs`, `chronos2_zs`, `ens_fm`, `timesfm3_zs_calmae`, `timesfm3_zs_calbias`, `chronos2_zs_calbias`, `smean4`, `lgbm`, `lgbm_cov`, `deepar`. Scored with 05's method on the same 12,190 test products; every existing model reproduces 05's numbers exactly. Runs on CPU in a few minutes; only reads `AML_Term_Project/data` and writes to the runner's own `MyDrive/gate_trial`.
+| Model (test) | MAE | Sales-weighted MAE | Forecast ÷ actual | Safety stock $ | vs 4-wk avg | Weeks covered |
+|---|---|---|---|---|---|---|
+| gate_slow | 1.049 | 2.127 | 0.77 | $377,906 | $58,264 more | 86.1% |
+| gate_medslow | 1.070 | 2.142 | 0.86 | $331,720 | $12,077 more | 86.7% |
+| gate_vol | 1.087 | 2.203 | 0.97 | $294,002 | $25,640 less | 86.7% |
+| TimesFM-3 + calbias | 1.086 | 2.198 | 0.97 | $292,338 | $27,305 less | 86.5% |
+| LightGBM + covariates | 1.104 | 2.261 | 0.93 | $316,585 | $3,058 less | 86.7% |
+| Naive, 4-week average | 1.172 | 2.419 | 0.97 | $319,643 | (baseline) | 86.2% |
+- **Result:** `gate_vol` ties TimesFM-3 + calbias ($1,664 more stock, 0.6%; MAE 1.087 vs 1.086) but doesn't beat it. The gate is a dial, not a free win: each step toward lower error leaves medium sellers on the raw median (forecast ÷ actual 0.49 in `gate_slow`), which adds up to $86k of stock.
+- **Routes:** with the volume rule, calbias versions win every group (Chronos-2 calbias most medium and slow groups, TimesFM-3 calbias Foods fast/slow and Household fast). Without it, `ens_fm` or `timesfm3_zs_calmae`. Raw TimesFM-3/Chronos-2 and both LightGBM runs never won a group; `lgbm_cov` came close (e.g. Foods medium, val MAE 0.843 vs 0.828) but always had higher error than a calbias model inside the band.
+- **Conclusion for the report/slides:** scaling one strong model so totals match demand already does what the gate is designed to do. Answers the open "route slow sellers to LightGBM?" item: no.
+- Validation numbers are in-sample for the gate (chosen on val_1 + val_2); test is clean.
+Outputs: `MyDrive/gate_trial/` (Minji's Drive): `gate_routes.csv`, `gate_candidates_validation.csv`, `gate_results_test.csv`, `gate_*_{val_1,val_2,test}.parquet`.
+
 ## 2026-11-24 (later) · Max (with Claude) · 05 re-run with the fine-tuned model (21 models)
 Every existing number is unchanged (checked line by line against the Nov 21 run); the only addition is `chronos2_ft`:
 - Test MAE **1.021** (13% better than the 4-week average; zero-shot Chronos-2 1.026), sales-weighted MAE 2.127 (zero-shot 2.157), bias −0.505 (zero-shot −0.468).
