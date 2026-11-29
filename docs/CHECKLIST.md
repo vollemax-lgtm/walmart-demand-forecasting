@@ -134,7 +134,7 @@ Last updated: **Sat Nov 21, 2026**. Tick items as they finish. Details for each 
 - [x] Final run: 06, then 05, with every model | Max, Nov 21
 - [ ] Interpret calibration + ensemble results | owner to confirm
 - [ ] Hybrid model (LightGBM learns the foundation models' errors) | open: still wanted? who builds it?
-- [ ] Optional: route slow sellers to LightGBM in the mix (Prateek's finding) | team decides; Claude ~1 hour
+- [x] Routing gate (`06g`): one expert per category × speed group, error + volume rule; ties TimesFM-3 + calbias ($294,002 vs $292,338), doesn't beat it. Answers "route slow sellers to LightGBM?": no | Minji (with Claude), Nov 29
 - [ ] Safety-stock dollars per model, final (95% service, 7-day lead time) | comes out of the final 05 run
 - [ ] Few-shot (`04d`) and fine-tuned (`04c`) Chronos-2, timeboxed to Sat Nov 21 | Max runs
 - [ ] Confidence ranges for the top models (are they statistically tied?) | Claude, Sat Nov 21

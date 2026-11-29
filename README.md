@@ -24,6 +24,7 @@ Run the notebooks in order in Google Colab. Each one reads from and writes to th
 | 04a | `notebooks/04a_chronos2.ipynb` | Chronos-2 (Amazon), zero-shot and with covariates | GPU (T4) |
 | 04b | `notebooks/04b_timesfm3.ipynb` | TimesFM-3 (Google), zero-shot and with covariates | GPU (T4) |
 | 05 | `notebooks/05_evaluation.ipynb` | Scoring, calibration, hybrid + ensemble, safety-stock dollars | CPU |
+| 06g | `notebooks/06g_routing_gate.ipynb` | Routing gate: one expert model per category × sales-speed group (reads 06's outputs) | CPU, ~3 min |
 
 Library versions are pinned in `requirements.txt`. Random seeds are fixed at 42.
 
