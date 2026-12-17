@@ -6,6 +6,15 @@ Format: date · who · what was done · decisions · outputs · next step.
 
 ---
 
+## 2026-12-16 · Prateek (with Claude) · Wrap-up: presentation, blog, submission; README results
+**Since Nov 24:**
+- **Routing gate (Minji):** our own post-processing idea. Products split into 9 groups (3 categories × 3 sales speeds); on val_1 and val_2, each group goes to the lowest-error model among those forecasting 90% to 110% of real units (the volume rule); the test month is never used to choose. 10 candidate models. Test results: volume rule on slow sellers only MAE 1.049, totals 0.77, safety stock $377,906; medium + slow 1.070, 0.86, $331,720; all groups 1.087, 0.97, $294,002, within $1,664 (0.6%) of TimesFM-3 + `calbias` ($292,338). Under the volume rule the `calbias` versions won every group. Conclusion: it ties the simpler totals fix but doesn't beat it. The gate's code is not in this repo.
+- **Presentation:** 22 slides, given in class. Presenters: James (M5 vs our study, setup, DeepAR, post-processing), Max (data, why it's hard, foundation models, improving them), Minji (models at a glance, baseline, routing gate), Elena (LightGBM), Prateek (results, business impact, conclusion).
+- **Blog** written and published by Minji: [minjikim.space/writing/walmart-demand](https://minjikim.space/writing/walmart-demand/).
+- **Submitted on Canvas** (blog, repo link, reuse/LLM statement); peer evaluations done.
+**Today:** README filled in (status, main findings, corrected notebook list and run order, full Results section with the official Nov 21 and Nov 24 numbers and the routing gate, limitations, future work, blog link, fine-tuning note); REUSE_LOG rows added for the local run scripts and annotated full-run notebooks; CHECKLIST and TEAM brought up to date.
+**Still open:** `requirements.txt` versions not pinned; the hybrid model item is unchanged on the checklist.
+
 ## 2026-11-24 (later) · Max (with Claude) · 05 re-run with the fine-tuned model (21 models)
 Every existing number is unchanged (checked line by line against the Nov 21 run); the only addition is `chronos2_ft`:
 - Test MAE **1.021** (13% better than the 4-week average; zero-shot Chronos-2 1.026), sales-weighted MAE 2.127 (zero-shot 2.157), bias −0.505 (zero-shot −0.468).

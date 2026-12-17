@@ -4,7 +4,7 @@ Term project for Advanced Deep Learning + ML (MIS 382N, Prof. Ghosh), UT Austin 
 
 **Team (Group 8):** Max Volle, James Rainey, Elena Reyes, Minji Kim, Prateek Bolandanda
 
-**Blog post:** [minjikim.space/writing/walmart-demand](https://minjikim.space/writing/walmart-demand)
+**Blog post** (written by Minji Kim): [minjikim.space/writing/walmart-demand](https://minjikim.space/writing/walmart-demand/)
 
 ## Question
 Can pretrained time series foundation models (Amazon's Chronos-2 and Google's TimesFM-3), used with no training on Walmart data, forecast Walmart demand as well as the gradient boosting approach that won the M5 competition (LightGBM) and a deep learning model we train ourselves (DeepAR)? Do few-shot prompting, fine-tuning, calibration, ensembling or a routing gate improve them? And is the difference worth anything in safety-stock dollars?
@@ -51,6 +51,8 @@ Random seeds are fixed at 42. Key package versions: `timesfm` 3.0.2, `chronos-fo
 - **Forecast files:** `forecasts/<model>_<window>.parquet` with columns `unique_id, ds, model, window, forecast` (+ `q0.1` to `q0.9` percentiles for models that produce them)
 
 ## Results
+For the full story behind these numbers, read the [blog post](https://minjikim.space/writing/walmart-demand/) by Minji Kim.
+
 All numbers are on the **test window**, with every model scored on the same 12,190 products (05 drops the 0.1% of rows that not every model forecasts).
 
 ### Accuracy
